@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay Your Bill — Wasatch Yards</title>
+  <meta name="description" content="Pay an invoice or set up recurring lawn care billing with Wasatch Yards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L29 27 H3 Z' fill='%2326543a'/%3E%3Cpath d='M16 2 L22 13 L18 13 L16 9 L14 13 L10 13 Z' fill='%23faf8f3'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header scrolled" id="header">
+    <div class="container">
+      <nav class="nav" id="nav">
+        <a href="index.html" class="brand" aria-label="Wasatch Yards home">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#26543a"/>
+            <path d="M24 9 L37 33 H11 Z" fill="#6aa987"/>
+            <path d="M24 9 L31 22 L26 22 L24 17 L22 22 L17 22 Z" fill="#faf8f3"/>
+            <rect x="22.5" y="31" width="3" height="8" fill="#faf8f3"/>
+          </svg>
+          <span>Wasatch Yards<small>Layton · Ogden · Utah</small></span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html#services">Services</a>
+          <a href="index.html#about">Why Us</a>
+          <a href="index.html#reviews">Reviews</a>
+          <a href="billing.html">Pay / Billing</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-cta">
+          <a href="tel:+18019208319" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (801) 920-8319
+          </a>
+          <a href="index.html#contact" class="btn btn-primary">Get a Free Bid</a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== PAGE HERO ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Billing</span></div>
+      <h1>Pay your bill</h1>
+      <p>Settle an invoice or set up recurring lawn-care billing in under a minute. Choose what you're paying for on the right.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BILLING ===================== -->
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="billing-layout">
+
+        <!-- Payment form -->
+        <div class="pay-card">
+          <div id="payBody">
+          <span class="demo-flag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            Demo mode — no real payment is processed and no card data is stored or sent.
+          </span>
+
+          <!-- What are you paying for -->
+          <h2>What are you paying?</h2>
+          <p class="sub">Pick a plan or enter a one-time invoice amount.</p>
+
+          <div class="plan-tabs" id="planTabs">
+            <button type="button" class="plan-tab active" data-amount="65" data-label="Weekly Lawn Care — monthly">
+              <div class="pt-name">Weekly Care</div>
+              <div class="pt-price">$65<span style="font-size:.9rem;color:var(--text-soft);">/mo</span></div>
+              <div class="pt-sub">Recurring lawn care</div>
+            </button>
+            <button type="button" class="plan-tab" data-amount="220" data-label="Seasonal Clean-Up">
+              <div class="pt-name">Seasonal Clean-Up</div>
+              <div class="pt-price">$220</div>
+              <div class="pt-sub">One-time spring/fall</div>
+            </button>
+            <button type="button" class="plan-tab" data-amount="0" data-label="Custom invoice" data-custom="1">
+              <div class="pt-name">Custom Invoice</div>
+              <div class="pt-price">$ —</div>
+              <div class="pt-sub">Enter your amount</div>
+            </button>
+          </div>
+
+          <div class="field" id="customAmountField" style="display:none;">
+            <label for="customAmount">Invoice amount (USD) <span class="req">*</span></label>
+            <input class="input" type="number" id="customAmount" min="1" step="0.01" placeholder="0.00" />
+          </div>
+
+          <div class="field">
+            <label for="invoiceNo">Invoice / account number</label>
+            <input class="input" type="text" id="invoiceNo" placeholder="e.g. WY-10428 (optional)" />
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:8px 0 28px;" />
+
+          <!-- Card visual -->
+          <div class="card-visual">
+            <div class="chip"></div>
+            <div class="cv-num" id="cvNum">•••• •••• •••• ••••</div>
+            <div class="cv-row">
+              <span>Cardholder<b id="cvName">YOUR NAME</b></span>
+              <span>Expires<b id="cvExp">MM / YY</b></span>
+            </div>
+            <div class="card-brand">Wasatch</div>
+          </div>
+
+          <h2 style="font-size:1.4rem;">Card details</h2>
+          <p class="sub">Enter your payment information below.</p>
+
+          <form id="payForm" novalidate>
+            <div class="field">
+              <label for="ccName">Cardholder name <span class="req">*</span></label>
+              <input class="input" type="text" id="ccName" autocomplete="cc-name" placeholder="Name on card" required />
+            </div>
+            <div class="field">
+              <label for="ccNum">Card number <span class="req">*</span></label>
+              <input class="input" type="text" id="ccNum" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ccExp">Expiry <span class="req">*</span></label>
+                <input class="input" type="text" id="ccExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required />
+              </div>
+              <div class="field">
+                <label for="ccCvc">CVC <span class="req">*</span></label>
+                <input class="input" type="text" id="ccCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ccZip">Billing ZIP <span class="req">*</span></label>
+              <input class="input" type="text" id="ccZip" inputmode="numeric" autocomplete="postal-code" placeholder="84040" maxlength="10" required style="max-width:180px;" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="payBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              Pay <span id="payBtnAmount">$65.00</span>
+            </button>
+          </form>
+          </div><!-- /#payBody -->
+
+          <!-- Success state -->
+          <div class="pay-success" id="paySuccess">
+            <div class="check-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>Payment received</h2>
+            <p style="color:var(--text-soft);max-width:380px;margin:12px auto 0;">Thank you! A receipt has been sent to your email. We appreciate your business.</p>
+            <div class="ref" id="payRef">Ref: WY-000000</div>
+            <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-ghost" id="payAgain">Make another payment</button>
+              <a href="index.html" class="btn btn-primary">Back to home</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <aside class="summary-card" id="summaryCard">
+          <h3>Order summary</h3>
+          <div class="sum-row"><span id="sumLabel">Weekly Lawn Care — monthly</span><span id="sumBase">$65.00</span></div>
+          <div class="sum-row"><span>Processing fee</span><span id="sumFee">$0.00</span></div>
+          <div class="sum-row"><span>Sales tax (est.)</span><span id="sumTax">$0.00</span></div>
+          <div class="sum-row total"><span>Total due</span><span id="sumTotal">$65.00</span></div>
+
+          <div class="secure-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>This is a demonstration checkout. In production this connects to a PCI-compliant processor (e.g. Stripe). No card data is stored, logged, or transmitted here.</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" fill="#6aa987"/>
+              <path d="M24 9 L37 33 H11 Z" fill="#15301f"/>
+              <path d="M24 9 L31 22 L26 22 L24 17 L22 22 L17 22 Z" fill="#faf8f3"/>
+            </svg>
+            <span>Wasatch Yards<small>Layton · Ogden · Utah</small></span>
+          </a>
+          <p>Knowledgeable teamwork and ecologically gentle lawn care across the Wasatch Front. Free bids on every job.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <a href="index.html#services">Weekly lawn care</a>
+          <a href="index.html#services">Seasonal clean-up</a>
+          <a href="index.html#services">Landscape design</a>
+          <a href="index.html#services">Eco-friendly care</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="index.html#about">Why us</a>
+          <a href="index.html#reviews">Reviews</a>
+          <a href="billing.html">Pay / Billing</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <a href="tel:+18019208319">(801) 920-8319</a>
+          <a href="mailto:hello@wasatchyards.com">hello@wasatchyards.com</a>
+          <a href="index.html#contact">Request a bid</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Wasatch Yards. All rights reserved.</span>
+        <span>Serving Layton to North Ogden, Utah</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/billing.js"></script>
+</body>
+</html>
